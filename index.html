@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Mery chít mợt 🎶</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#20002c,#000);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:monospace;
+  color:white;
+  text-align:center;
+}
+
+/* TUYẾT */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* CÂY THÔNG TO */
+.tree{
+  font-size:26px;
+  line-height:1.1;
+  white-space:pre;
+  cursor:pointer;
+  text-shadow:0 0 6px #0f0;
+}
+
+/* CHỮ */
+#message{
+  margin-top:20px;
+  font-size:28px;
+  color:#ff99cc;
+  text-shadow:0 0 12px pink;
+  display:none;
+}
+
+/* NÚT NHẠC */
+#btnPlay{
+  margin-top:20px;
+  padding:14px 28px;
+  font-size:18px;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  border:none;
+  border-radius:30px;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,120,150,.7);
+}
+</style>
+</head>
+<body>
+
+<!-- Tuyết -->
+<script>
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=10+Math.random()*16+"px";
+  s.style.opacity=Math.random();
+  s.style.animationDuration=3+Math.random()*5+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="tree" onclick="showMsg()">
+          ⭐
+         ***
+        *****
+       *******
+      *********
+     ***********
+    *************
+   ***************
+  *****************
+ *******************
+*********************
+        |||
+        |||
+</div>
+
+<div id="message">💖 Mery chít mợt 💖</div>
+
+<button id="btnPlay">🎶 BẤM ĐỂ CÓ NHẠC</button>
+
+<!-- NHẠC -->
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_43f1c8c0c3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+document.getElementById("btnPlay").addEventListener("click", () => {
+  music.currentTime = 0;
+  music.play();
+});
+function showMsg(){
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
